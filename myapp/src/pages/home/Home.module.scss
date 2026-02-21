@@ -1,0 +1,224 @@
+.homePage {
+  padding: 2.6rem 0 3.2rem;
+}
+
+.home {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 1.6rem;
+  align-items: stretch;
+}
+
+.copy,
+.visual {
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-xl);
+  background: var(--surface-plain);
+  box-shadow: var(--shadow-soft);
+}
+
+.copy {
+  padding: clamp(1.4rem, 4vw, 2.4rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  animation: riseUp 0.6s ease;
+
+  h1 {
+    font-family: "Space Grotesk", "Segoe UI", sans-serif;
+    font-size: clamp(1.9rem, 4.2vw, 3.2rem);
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    max-width: 15ch;
+  }
+}
+
+.eyebrow {
+  width: fit-content;
+  background: color-mix(in srgb, var(--accent) 22%, white 78%);
+  color: var(--accent-strong);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, white);
+  border-radius: 999px;
+  padding: 0.32rem 0.7rem;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+}
+
+.description {
+  color: var(--text-soft);
+  max-width: 48ch;
+  line-height: 1.62;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.primaryBtn,
+.secondaryBtn {
+  border-radius: 999px;
+  padding: 0.7rem 1.15rem;
+  font-weight: 600;
+  font-size: 0.94rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.primaryBtn {
+  background: var(--brand);
+  color: #fff;
+  box-shadow: 0 14px 24px color-mix(in srgb, var(--brand) 32%, transparent);
+
+  &:hover {
+    background: var(--brand-strong);
+    transform: translateY(-2px);
+  }
+}
+
+.secondaryBtn {
+  background: color-mix(in srgb, var(--surface-muted) 76%, white 24%);
+  color: var(--text-primary);
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-soft);
+  }
+}
+
+.stats {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
+
+  li {
+    background: color-mix(in srgb, var(--surface-muted) 62%, white 38%);
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+    padding: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
+
+    strong {
+      font-family: "Space Grotesk", "Segoe UI", sans-serif;
+      font-size: 1.25rem;
+      color: var(--text-primary);
+    }
+
+    span {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+  }
+}
+
+.visual {
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  animation: riseUp 0.8s ease;
+}
+
+.photoWrap {
+  border-radius: calc(var(--radius-xl) - 6px);
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border: 1px solid var(--border-soft);
+  box-shadow: 0 16px 30px color-mix(in srgb, var(--accent) 24%, transparent);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+  }
+
+  &:hover img {
+    transform: scale(1.04);
+  }
+}
+
+.availability {
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--accent) 26%, white);
+  background: color-mix(in srgb, var(--accent) 12%, white 88%);
+  color: var(--accent-strong);
+  padding: 0.72rem 0.9rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.stackSection {
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-soft);
+  background: linear-gradient(
+    130deg,
+    color-mix(in srgb, var(--surface-plain) 94%, white),
+    color-mix(in srgb, var(--surface-muted) 82%, white)
+  );
+  padding: 1rem 1.2rem;
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  p {
+    font-family: "Space Grotesk", "Segoe UI", sans-serif;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  div {
+    display: flex;
+    gap: 0.55rem;
+    flex-wrap: wrap;
+  }
+
+  span {
+    border-radius: 999px;
+    border: 1px solid var(--border-soft);
+    background-color: #fff;
+    padding: 0.34rem 0.72rem;
+    color: var(--text-soft);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+}
+
+@media (max-width: 1000px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .visual {
+    order: -1;
+  }
+
+  .photoWrap {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (max-width: 640px) {
+  .homePage {
+    padding: 1.4rem 0 2.4rem;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+}

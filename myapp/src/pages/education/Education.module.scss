@@ -1,0 +1,115 @@
+.educationPage {
+  padding: 2.2rem 0 3rem;
+}
+
+.education {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.heading {
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-soft);
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--surface-plain) 94%, white),
+    color-mix(in srgb, var(--accent) 14%, white 86%)
+  );
+  padding: clamp(1.1rem, 3vw, 1.8rem);
+
+  p {
+    width: fit-content;
+    border: 1px solid color-mix(in srgb, var(--accent) 28%, white);
+    background: color-mix(in srgb, var(--accent) 14%, white 86%);
+    color: var(--accent-strong);
+    border-radius: 999px;
+    padding: 0.3rem 0.68rem;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 700;
+    margin-bottom: 0.7rem;
+  }
+
+  h1 {
+    font-family: "Space Grotesk", "Segoe UI", sans-serif;
+    color: var(--text-primary);
+    font-size: clamp(1.6rem, 3.3vw, 2.45rem);
+    max-width: 18ch;
+  }
+}
+
+.timeline {
+  display: grid;
+  gap: 0.95rem;
+}
+
+.card {
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-soft);
+  background: var(--surface-plain);
+  box-shadow: var(--shadow-soft);
+  padding: 1.2rem;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto -20% -65% auto;
+    width: 240px;
+    height: 240px;
+    background: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--brand) 20%, transparent),
+      transparent 65%
+    );
+    pointer-events: none;
+  }
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px color-mix(in srgb, var(--brand) 18%, transparent);
+  }
+
+  h2 {
+    font-family: "Space Grotesk", "Segoe UI", sans-serif;
+    color: var(--text-primary);
+    font-size: clamp(1.05rem, 2.4vw, 1.45rem);
+    margin-bottom: 0.25rem;
+  }
+
+  h3 {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+
+  p {
+    max-width: 64ch;
+    line-height: 1.62;
+    color: var(--text-soft);
+  }
+}
+
+.period {
+  display: inline-flex;
+  width: fit-content;
+  margin-bottom: 0.75rem;
+  border-radius: 999px;
+  padding: 0.32rem 0.64rem;
+  background: color-mix(in srgb, var(--brand) 14%, white 86%);
+  border: 1px solid color-mix(in srgb, var(--brand) 24%, white);
+  color: var(--brand-strong);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+@media (max-width: 640px) {
+  .educationPage {
+    padding: 1.3rem 0 2.3rem;
+  }
+}

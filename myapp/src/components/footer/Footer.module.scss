@@ -1,0 +1,100 @@
+.footerWrapper {
+  margin-top: 3.5rem;
+  border-top: 1px solid var(--border-soft);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--surface-plain) 80%, transparent),
+    color-mix(in srgb, var(--surface-muted) 80%, white)
+  );
+}
+
+.footer {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 2rem;
+  padding: 2.4rem 0 2rem;
+}
+
+.brandBlock,
+.linksBlock,
+.contactsBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.name {
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+  font-size: clamp(1.2rem, 2.2vw, 1.65rem);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.caption {
+  max-width: 32ch;
+  color: var(--text-soft);
+  line-height: 1.55;
+}
+
+.blockTitle {
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  a {
+    width: fit-content;
+    color: var(--text-primary);
+    font-weight: 600;
+    transition: color 0.2s ease, transform 0.2s ease;
+
+    &:hover {
+      color: var(--brand-strong);
+      transform: translateX(4px);
+    }
+  }
+}
+
+.contactsBlock {
+  a,
+  p {
+    color: var(--text-soft);
+    width: fit-content;
+    transition: color 0.2s ease;
+  }
+
+  a:hover {
+    color: var(--accent-strong);
+  }
+}
+
+.bottomLine {
+  border-top: 1px solid var(--border-soft);
+  padding: 0.95rem 0;
+
+  p {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .footer {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .footer {
+    grid-template-columns: 1fr;
+    gap: 1.4rem;
+    padding: 2rem 0 1.8rem;
+  }
+}
